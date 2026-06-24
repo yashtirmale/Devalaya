@@ -1,0 +1,3075 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Devalaya — Temple Directory of India</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Tiro+Devanagari+Hindi:wght@400;700&family=Karla:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --stone:#FCF3E3;
+    --stone-deep:#F5E6C8;
+    --saffron:#E2711D;
+    --saffron-dark:#B8530F;
+    --vermilion:#D62828;
+    --maroon:#7A1228;
+    --maroon-deep:#52081A;
+    --gold:#C9962C;
+    --gold-light:#E8B94A;
+    --ink:#2B1810;
+    --ink-soft:#6B4A3A;
+    --sage:#6B7A3F;
+    --sage-bg:#EEEFDE;
+    --line:#E3C896;
+    --radius:6px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:var(--stone);
+    color:var(--ink);
+    font-family:'Karla',sans-serif;
+    line-height:1.6;
+  }
+  h1,h2,h3,h4{
+    font-family:'Cormorant Garamond',serif;
+    font-weight:600;
+    margin:0;
+    color:var(--maroon);
+  }
+  a{color:inherit;text-decoration:none;}
+  button{font-family:inherit;cursor:pointer;}
+  img{max-width:100%;display:block;}
+
+  /* skip link */
+  .skip-link{position:absolute;left:-999px;top:0;background:var(--maroon);color:#fff;padding:8px 14px;z-index:200;}
+  .skip-link:focus{left:8px;top:8px;}
+
+  /* ===== Header ===== */
+  header.site{
+    background:var(--maroon-deep);
+    color:var(--stone);
+    position:sticky;top:0;z-index:100;
+    border-bottom:4px solid var(--gold);
+    box-shadow:0 2px 0 var(--vermilion);
+  }
+  .site-bar{
+    max-width:1180px;margin:0 auto;padding:14px 20px;
+    display:flex;align-items:center;justify-content:space-between;gap:16px;
+  }
+  .brand{display:flex;align-items:center;gap:12px;}
+  .brand .mark{
+    width:38px;height:38px;flex:none;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%, var(--gold-light), var(--saffron-dark) 75%);
+    display:flex;align-items:center;justify-content:center;
+    font-family:'Tiro Devanagari Hindi',serif;font-size:20px;color:var(--maroon-deep);
+    border:2px solid var(--gold);
+  }
+  .brand-text h1{color:var(--stone);font-size:23px;letter-spacing:.4px;font-family:'Tiro Devanagari Hindi',serif;font-weight:700;}
+  .brand-text span{font-size:11px;color:var(--gold-light);letter-spacing:2px;text-transform:uppercase;font-family:'Karla',sans-serif;}
+  nav.site-nav{display:flex;gap:22px;font-size:14px;}
+  nav.site-nav a{padding:6px 2px;border-bottom:2px solid transparent;}
+  nav.site-nav a:hover, nav.site-nav a:focus-visible{border-bottom-color:var(--gold);outline:none;}
+  .nav-toggle{display:none;background:none;border:1px solid var(--gold);color:var(--stone);border-radius:6px;padding:6px 10px;font-size:13px;}
+
+  @media (max-width:760px){
+    nav.site-nav{display:none;}
+    nav.site-nav.open{
+      display:flex;flex-direction:column;position:absolute;top:100%;left:0;right:0;
+      background:var(--maroon-deep);padding:14px 20px;gap:10px;border-top:1px solid #3a0a16;
+    }
+    .nav-toggle{display:inline-block;}
+  }
+
+  /* ===== Hero ===== */
+  .hero{
+    position:relative;overflow:hidden;
+    background:linear-gradient(180deg, var(--maroon-deep) 0%, var(--maroon) 55%, #3d0d1c 100%);
+    color:var(--stone);
+    padding:64px 20px 56px;
+    border-bottom:5px solid var(--gold);
+  }
+  .hero::before{
+    content:"";position:absolute;inset:0;
+    background-image:radial-gradient(circle at 15% 25%, rgba(232,185,74,0.22), transparent 45%),
+                      radial-gradient(circle at 88% 80%, rgba(226,113,29,0.22), transparent 50%),
+                      radial-gradient(circle at 50% 100%, rgba(214,40,40,0.15), transparent 60%);
+  }
+  .hero-inner{max-width:880px;margin:0 auto;position:relative;z-index:2;text-align:center;}
+  .hero .eyebrow{
+    color:var(--gold-light);font-size:13px;letter-spacing:3px;text-transform:uppercase;
+    margin-bottom:14px;font-family:'Karla',sans-serif;font-weight:700;
+  }
+  .hero h2{
+    font-size:clamp(32px,5.2vw,56px);
+    color:var(--stone);
+    line-height:1.12;
+    margin-bottom:16px;
+    font-family:'Tiro Devanagari Hindi',serif;
+  }
+  .hero h2 em{color:var(--gold-light);font-style:normal;}
+  .hero p.lede{
+    color:#EAD3B8;font-size:17px;max-width:560px;margin:0 auto 32px;font-family:'Karla',sans-serif;
+  }
+
+  /* search/filter card */
+  .finder{
+    max-width:780px;margin:0 auto;
+    background:var(--stone);
+    border-radius:var(--radius);
+    padding:18px;
+    border:2px solid var(--gold);
+    display:grid;grid-template-columns:1.4fr 1fr 1fr auto;gap:10px;
+    box-shadow:0 18px 40px -16px rgba(0,0,0,0.55);
+  }
+  @media (max-width:700px){ .finder{grid-template-columns:1fr;} }
+  .finder label{
+    display:block;font-size:11px;letter-spacing:1.2px;text-transform:uppercase;
+    color:var(--ink-soft);margin-bottom:5px;font-weight:700;text-align:left;
+  }
+  .finder input, .finder select{
+    width:100%;padding:10px 11px;border:1px solid var(--line);border-radius:5px;
+    background:#fff;color:var(--ink);font-size:14px;font-family:inherit;
+  }
+  .finder input:focus, .finder select:focus{outline:2px solid var(--saffron);outline-offset:1px;}
+  .finder .field{text-align:left;}
+  .finder .go{
+    align-self:end;background:var(--vermilion);color:#fff;border:none;border-radius:5px;
+    padding:11px 18px;font-weight:700;font-size:14px;white-space:nowrap;
+  }
+  .finder .go:hover{background:var(--maroon);}
+
+  .hero-stats{
+    display:flex;justify-content:center;gap:34px;margin-top:30px;flex-wrap:wrap;
+  }
+  .hero-stats .stat{text-align:center;}
+  .hero-stats .num{font-family:'Tiro Devanagari Hindi',serif;font-size:27px;color:var(--gold-light);display:block;}
+  .hero-stats .lab{font-size:11px;letter-spacing:1.5px;text-transform:uppercase;color:#cbb091;}
+
+  /* ===== Section shell ===== */
+  .section{max-width:1180px;margin:0 auto;padding:54px 20px;}
+  .section-head{display:flex;align-items:baseline;justify-content:space-between;gap:16px;margin-bottom:26px;flex-wrap:wrap;}
+  .section-head h2{font-size:30px;}
+  .section-head .count{font-size:13px;color:var(--ink-soft);}
+  .divider-arch{
+    width:50px;height:3px;margin:0 0 14px;
+    background:linear-gradient(90deg, var(--vermilion), var(--gold));
+    border-radius:2px;
+    position:relative;
+  }
+  .divider-arch::before,.divider-arch::after{
+    content:"";position:absolute;top:-3px;width:9px;height:9px;border-radius:50%;background:var(--gold);
+  }
+  .divider-arch::before{left:-3px;}
+  .divider-arch::after{right:-3px;}
+
+  /* quick filter chips below hero, sticky-ish */
+  .chipbar{
+    background:var(--stone-deep);border-bottom:2px solid var(--gold);
+    padding:14px 20px;position:sticky;top:67px;z-index:90;
+  }
+  .chipbar-inner{max-width:1180px;margin:0 auto;display:flex;gap:10px;overflow-x:auto;padding-bottom:2px;}
+  .chip{
+    flex:none;padding:8px 16px;border-radius:999px;border:1px solid var(--gold);
+    background:#fff;font-size:13px;font-weight:600;color:var(--maroon);white-space:nowrap;
+  }
+  .chip[aria-pressed="true"]{background:var(--vermilion);color:#fff;border-color:var(--vermilion);}
+  .chip:hover{border-color:var(--vermilion);}
+
+  /* ===== Temple grid ===== */
+  .grid{display:grid;grid-template-columns:repeat(3,1fr);gap:22px;}
+  @media (max-width:980px){.grid{grid-template-columns:repeat(2,1fr);}}
+  @media (max-width:620px){.grid{grid-template-columns:1fr;}}
+
+  .card{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    overflow:hidden;display:flex;flex-direction:column;
+    transition:transform .15s ease, box-shadow .15s ease;
+  }
+  .card:hover{transform:translateY(-3px);box-shadow:0 14px 30px -18px rgba(122,18,40,0.4);}
+  .card-top{
+    position:relative;height:128px;
+    background:linear-gradient(135deg,var(--maroon-deep),var(--vermilion) 60%,var(--saffron));
+    display:flex;align-items:flex-end;
+  }
+  .card-arch{
+    width:54px;height:54px;margin:0 auto 0;background:var(--gold-light);
+    border-radius:50%;display:flex;align-items:center;justify-content:center;
+    transform:translateY(27px);border:2px solid #fff;
+  }
+  .card-arch i{color:var(--maroon-deep);font-size:24px;}
+  .card-tag{
+    position:absolute;top:10px;left:10px;background:rgba(255,255,255,0.95);
+    color:var(--maroon-deep);font-size:11px;font-weight:700;padding:3px 9px;border-radius:5px;
+    letter-spacing:.4px;border:1px solid var(--gold);
+  }
+  .card-body{padding:38px 18px 16px;flex:1;display:flex;flex-direction:column;}
+  .card-body h3{font-size:20px;margin-bottom:2px;font-family:'Tiro Devanagari Hindi',serif;}
+  .card-loc{font-size:12.5px;color:var(--ink-soft);margin-bottom:10px;display:flex;align-items:center;gap:5px;}
+  .card-desc{font-size:13.5px;color:var(--ink-soft);flex:1;margin-bottom:14px;}
+  .card-meta{display:flex;gap:14px;font-size:12px;color:var(--sage);margin-bottom:14px;flex-wrap:wrap;}
+  .card-meta span{display:flex;align-items:center;gap:4px;}
+  .card-cta{
+    border:1px solid var(--vermilion);color:var(--vermilion);background:none;
+    border-radius:5px;padding:8px 0;font-size:13px;font-weight:700;text-align:center;
+  }
+  .card-cta:hover{background:var(--vermilion);color:#fff;}
+
+  .empty-state{
+    text-align:center;padding:60px 20px;color:var(--ink-soft);
+    border:1px dashed var(--line);border-radius:var(--radius);background:#fff;
+  }
+  .empty-state i{font-size:30px;color:var(--gold);margin-bottom:10px;display:block;}
+
+  /* ===== Detail view ===== */
+  .detail-wrap{display:none;}
+  .detail-wrap.active{display:block;}
+  .grid-wrap.hidden{display:none;}
+
+  .detail-hero{
+    background:linear-gradient(135deg,var(--maroon-deep),var(--vermilion) 65%,var(--saffron));
+    color:#fff;padding:42px 20px 60px;
+    border-bottom:5px solid var(--gold);
+  }
+  .detail-hero-inner{max-width:1180px;margin:0 auto;}
+  .back-btn{
+    background:rgba(255,255,255,0.16);border:1px solid var(--gold-light);color:#fff;
+    border-radius:6px;padding:7px 14px;font-size:13px;margin-bottom:22px;display:inline-flex;align-items:center;gap:6px;
+  }
+  .back-btn:hover{background:rgba(255,255,255,0.26);}
+  .detail-hero h2{color:#fff;font-size:clamp(28px,4vw,42px);margin-bottom:6px;font-family:'Tiro Devanagari Hindi',serif;}
+  .detail-hero .sub{color:#FBE6C4;font-size:14px;display:flex;gap:18px;flex-wrap:wrap;align-items:center;}
+  .detail-hero .sub span{display:flex;align-items:center;gap:5px;}
+
+  .detail-body{max-width:1180px;margin:-30px auto 0;padding:0 20px 60px;display:grid;grid-template-columns:2fr 1fr;gap:28px;}
+  @media (max-width:860px){.detail-body{grid-template-columns:1fr;}}
+
+  .panel{
+    background:#fff;border:1px solid var(--line);border-radius:var(--radius);
+    padding:24px 26px;margin-bottom:22px;border-top:3px solid var(--gold);
+  }
+  .panel h3{font-size:19px;margin-bottom:12px;display:flex;align-items:center;gap:8px;font-family:'Tiro Devanagari Hindi',serif;}
+  .panel h3 i{color:var(--vermilion);font-size:18px;}
+  .panel p{font-size:14.5px;color:var(--ink-soft);margin:0 0 10px;}
+  .tag-row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;}
+  .tag{background:var(--sage-bg);color:var(--sage);font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;}
+
+  .timing-table{width:100%;border-collapse:collapse;font-size:14px;margin-top:6px;}
+  .timing-table td{padding:8px 0;border-bottom:1px solid var(--stone-deep);}
+  .timing-table td:first-child{color:var(--ink-soft);width:46%;}
+  .timing-table td:last-child{font-weight:600;color:var(--maroon-deep);text-align:right;}
+
+  .guideline-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:10px;}
+  .guideline-list li{display:flex;gap:10px;font-size:13.5px;color:var(--ink-soft);align-items:flex-start;}
+  .guideline-list i{color:var(--sage);font-size:16px;margin-top:1px;flex:none;}
+
+  .festival-item{padding:12px 0;border-bottom:1px solid var(--stone-deep);}
+  .festival-item:last-child{border-bottom:none;}
+  .festival-item .fname{font-weight:700;color:var(--maroon-deep);font-size:14.5px;}
+  .festival-item .fwhen{font-size:12px;color:var(--vermilion);font-weight:700;letter-spacing:.3px;}
+  .festival-item p{margin:4px 0 0;}
+
+  .side-photo{
+    height:150px;border-radius:6px;
+    background:linear-gradient(135deg,var(--gold-light),var(--vermilion));
+    display:flex;align-items:center;justify-content:center;margin-bottom:16px;
+    border:2px solid var(--gold);
+  }
+  .side-photo i{color:rgba(255,255,255,0.92);font-size:40px;}
+
+  /* ===== Footer ===== */
+  footer{background:var(--maroon-deep);color:#D9B98F;padding:40px 20px 26px;margin-top:20px;border-top:4px solid var(--gold);}
+  .footer-inner{max-width:1180px;margin:0 auto;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;}
+  footer h4{color:var(--stone);font-size:15px;margin-bottom:10px;font-family:'Tiro Devanagari Hindi',serif;}
+  footer p{font-size:13px;max-width:340px;}
+  .footer-links{display:flex;gap:40px;flex-wrap:wrap;}
+  .footer-links div{font-size:13px;display:flex;flex-direction:column;gap:7px;}
+  .footer-bottom{text-align:center;font-size:12px;color:#8a6347;margin-top:30px;padding-top:20px;border-top:1px solid #6b1226;}
+
+  .sr-only{position:absolute;left:-9999px;}
+
+  @media (prefers-reduced-motion: reduce){
+    .card{transition:none;}
+  }
+</style>
+</head>
+<body>
+<a href="#main" class="skip-link">Skip to content</a>
+
+<header class="site">
+  <div class="site-bar">
+    <div class="brand">
+      <div class="mark" aria-hidden="true">ॐ</div>
+      <div class="brand-text">
+        <h1>Devalaya</h1>
+        <span>Temple directory of India</span>
+      </div>
+    </div>
+    <nav class="site-nav" id="siteNav" aria-label="Main">
+      <a href="#browse">Browse temples</a>
+      <a href="#" id="navAbout">History &amp; rituals</a>
+      <a href="#" id="navGuidelines">Visitor guidelines</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="siteNav">
+      <i class="ti ti-menu-2" aria-hidden="true"></i> Menu
+    </button>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- ===== Listing view ===== -->
+  <div id="listingView">
+    <section class="hero">
+      <div class="hero-inner">
+        <div class="eyebrow">State-wise &amp; city-wise listings</div>
+        <h2>Find darshan timings, <em>rituals</em><br>and festivals near you</h2>
+        <p class="lede">Search temples across Bharat by state or city, and get verified darshan hours, history, and visitor guidelines before you set out on your yatra.</p>
+
+        <form class="finder" id="finderForm">
+          <div class="field">
+            <label for="searchInput">Search by name</label>
+            <input type="text" id="searchInput" placeholder="e.g. Meenakshi, Somnath...">
+          </div>
+          <div class="field">
+            <label for="stateSelect">State</label>
+            <select id="stateSelect">
+              <option value="">All states</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="citySelect">City</label>
+            <select id="citySelect">
+              <option value="">All cities</option>
+            </select>
+          </div>
+          <button type="submit" class="go"><i class="ti ti-search" aria-hidden="true"></i> Search</button>
+        </form>
+
+        <div class="hero-stats">
+          <div class="stat"><span class="num" id="statCount">0</span><span class="lab">Temples listed</span></div>
+          <div class="stat"><span class="num">24</span><span class="lab">States covered</span></div>
+          <div class="stat"><span class="num">52+</span><span class="lab">Festivals tracked</span></div>
+        </div>
+      </div>
+    </section>
+
+    <div class="chipbar">
+      <div class="chipbar-inner" id="chipBar" role="group" aria-label="Filter by deity or tradition"></div>
+    </div>
+
+    <section class="section" id="browse">
+      <div class="section-head">
+        <div>
+          <div class="divider-arch" aria-hidden="true"></div>
+          <h2>Browse temples</h2>
+        </div>
+        <span class="count" id="resultCount"></span>
+      </div>
+
+      <div class="grid" id="templeGrid"></div>
+      <div class="empty-state" id="emptyState" style="display:none;">
+        <i class="ti ti-mood-empty" aria-hidden="true"></i>
+        No temples match your search. Try a different state, city, or keyword.
+      </div>
+    </section>
+  </div>
+
+  <!-- ===== Detail view ===== -->
+  <div class="detail-wrap" id="detailView">
+    <section class="detail-hero">
+      <div class="detail-hero-inner">
+        <button class="back-btn" id="backBtn"><i class="ti ti-arrow-left" aria-hidden="true"></i> Back to listings</button>
+        <h2 id="dName">Temple name</h2>
+        <div class="sub">
+          <span><i class="ti ti-map-pin" aria-hidden="true"></i> <span id="dLocation">City, State</span></span>
+          <span><i class="ti ti-clock" aria-hidden="true"></i> <span id="dQuickTime">5:00 AM – 9:00 PM</span></span>
+          <span><i class="ti ti-flame" aria-hidden="true"></i> <span id="dDeity">Deity</span></span>
+        </div>
+      </div>
+    </section>
+
+    <div class="detail-body">
+      <div>
+        <div class="panel">
+          <h3><i class="ti ti-book" aria-hidden="true"></i> History</h3>
+          <p id="dHistory"></p>
+        </div>
+        <div class="panel">
+          <h3><i class="ti ti-flame" aria-hidden="true"></i> Rituals</h3>
+          <p id="dRituals"></p>
+          <div class="tag-row" id="dRitualTags"></div>
+        </div>
+        <div class="panel">
+          <h3><i class="ti ti-calendar-event" aria-hidden="true"></i> Festivals</h3>
+          <div id="dFestivals"></div>
+        </div>
+      </div>
+
+      <div>
+        <div class="side-photo"><i class="ti ti-building-arch" aria-hidden="true"></i></div>
+        <div class="panel">
+          <h3><i class="ti ti-clock" aria-hidden="true"></i> Darshan timings</h3>
+          <table class="timing-table" id="dTimings"></table>
+        </div>
+        <div class="panel">
+          <h3><i class="ti ti-shield-check" aria-hidden="true"></i> Visitor guidelines</h3>
+          <ul class="guideline-list" id="dGuidelines"></ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</main>
+
+<footer>
+  <div class="footer-inner">
+    <div>
+      <h4>Devalaya</h4>
+      <p>A directory of temples across Bharat with verified timings, rituals, and visitor guidance — built to help devotees and travellers plan their darshan with confidence.</p>
+    </div>
+    <div class="footer-links">
+      <div>
+        <strong style="color:#dcd2c0;">Explore</strong>
+        <a href="#browse">Browse temples</a>
+        <a href="#">By state</a>
+        <a href="#">By festival calendar</a>
+      </div>
+      <div>
+        <strong style="color:#dcd2c0;">Visit</strong>
+        <a href="#">Darshan timing guide</a>
+        <a href="#">Dress code &amp; etiquette</a>
+        <a href="#">Plan a trip</a>
+      </div>
+    </div>
+  </div>
+  <div class="footer-bottom">This is a demo directory with illustrative listings, not an official source for darshan timings.</div>
+</footer>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/tabler-icons/2.44.0/iconfont/tabler-icons.min.css"></script>
+<script>
+const TEMPLES = [
+  {
+    "id": "meenakshi-amman-temple",
+    "name": "Meenakshi Amman Temple",
+    "city": "Madurai",
+    "state": "Tamil Nadu",
+    "deity": "Goddess Meenakshi & Lord Sundareswarar",
+    "tag": "Dravidian",
+    "desc": "A vast Dravidian complex famed for its painted gopurams and thousand-pillar hall.",
+    "history": "Built largely under the Nayak dynasty in the 17th century on a site of older worship, the temple's towering gopurams are covered in thousands of painted sculptures depicting Hindu mythology.",
+    "rituals": "Six-time daily worship including a nightly palanquin procession.",
+    "ritualTags": [
+      "Six daily aartis",
+      "Palanquin procession",
+      "Abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Meenakshi Thirukalyanam",
+        "when": "April-May",
+        "desc": "A grand re-enactment of the celestial wedding of Meenakshi and Sundareswarar."
+      },
+      {
+        "name": "Navaratri",
+        "when": "September-October",
+        "desc": "Nine nights of music, dance, and decorated deity displays."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 12:30 PM"
+      ],
+      [
+        "Afternoon break",
+        "12:30 PM - 4:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest, fully-covered clothing required.",
+      "Footwear must be left at the designated counter.",
+      "Restricted inside the inner sanctum.",
+      "Security check at all entrances."
+    ]
+  },
+  {
+    "id": "ramanathaswamy-temple",
+    "name": "Ramanathaswamy Temple",
+    "city": "Rameswaram",
+    "state": "Tamil Nadu",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "One of the twelve Jyotirlingas, known for its 1,200-metre pillared corridor.",
+    "history": "Associated with Lord Rama's worship of Shiva, the temple's present form developed over centuries under Pandya, Chola, and Setupati rule, and it holds the longest corridor among Hindu temples.",
+    "rituals": "22 holy wells inside the complex are used for ritual bathing before darshan.",
+    "ritualTags": [
+      "Theertham bathing",
+      "Six daily poojas"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "An all-night vigil draws large crowds from across the south."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional attire preferred for men entering the sanctum.",
+      "Lockers available near the east entrance.",
+      "Theertham bathing is optional but customary."
+    ]
+  },
+  {
+    "id": "kapaleeshwarar-temple",
+    "name": "Kapaleeshwarar Temple",
+    "city": "Chennai",
+    "state": "Tamil Nadu",
+    "deity": "Lord Shiva",
+    "tag": "Dravidian",
+    "desc": "A landmark Shiva temple in the heart of Mylapore with a richly sculpted gopuram.",
+    "history": "Originally built by the Pallavas, the temple was reconstructed by the Vijayanagara rulers after the original coastal structure was destroyed, and remains central to Chennai's religious life.",
+    "rituals": "Daily six-time worship with a notable Panguni Peruvizha chariot festival.",
+    "ritualTags": [
+      "Six daily poojas",
+      "Temple car festival"
+    ],
+    "festivals": [
+      {
+        "name": "Panguni Peruvizha",
+        "when": "March-April",
+        "desc": "A ten-day festival culminating in a grand chariot procession."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:30 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional or modest clothing expected.",
+      "Allowed in outer courtyards, restricted near sanctum."
+    ]
+  },
+  {
+    "id": "kanchi-kamakshi-amman-temple",
+    "name": "Kanchi Kamakshi Amman Temple",
+    "city": "Kanchipuram",
+    "state": "Tamil Nadu",
+    "deity": "Goddess Shakti",
+    "tag": "Shakti Peetha",
+    "desc": "One of the Shakti Peethas, dedicated to the goddess as the embodiment of desire and power.",
+    "history": "Believed to be one of the eighteen Shakti Peethas, the temple was developed extensively under the Vijayanagara empire and remains a major centre of goddess worship in the south.",
+    "rituals": "Daily worship follows Sri Vidya tradition with elaborate Navaratri observance.",
+    "ritualTags": [
+      "Sri Vidya worship",
+      "Lalita Sahasranama recitation"
+    ],
+    "festivals": [
+      {
+        "name": "Navaratri",
+        "when": "September-October",
+        "desc": "Nine nights of elaborate decoration and special poojas."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional dress recommended.",
+      "Men may be asked to remove upper garments in the inner sanctum area as per custom."
+    ]
+  },
+  {
+    "id": "brihadeeswarar-temple",
+    "name": "Brihadeeswarar Temple",
+    "city": "Thanjavur",
+    "state": "Tamil Nadu",
+    "deity": "Lord Shiva",
+    "tag": "UNESCO site",
+    "desc": "A UNESCO World Heritage Chola masterpiece with one of the tallest temple towers in India.",
+    "history": "Built by Raja Raja Chola I around 1010 CE, the temple's vimana rises over 60 metres and is capped by a single granite block estimated at 80 tonnes, a feat of ancient engineering.",
+    "rituals": "Worship continues daily in a structure now also protected as a heritage monument.",
+    "ritualTags": [
+      "Daily abhishekam",
+      "Nandavanam offerings"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "Special night-long worship draws pilgrims and heritage visitors alike."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:30 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Monument entry ticket required in addition to temple darshan.",
+      "Permitted in the outer courtyard; restrictions apply near the sanctum."
+    ]
+  },
+  {
+    "id": "sri-ranganathaswamy-temple",
+    "name": "Sri Ranganathaswamy Temple",
+    "city": "Tiruchirappalli",
+    "state": "Tamil Nadu",
+    "deity": "Lord Vishnu",
+    "tag": "Vaishnavite",
+    "desc": "One of the largest functioning Hindu temple complexes in the world, with seven concentric walls.",
+    "history": "A foremost Vaishnavite shrine and one of the 108 Divya Desams, the temple grew over centuries of patronage from Chola, Pandya, and Vijayanagara rulers into a township-sized complex.",
+    "rituals": "Daily worship cycles run across the temple's many sub-shrines.",
+    "ritualTags": [
+      "Vaikunta Ekadasi rites",
+      "Daily naivedyam"
+    ],
+    "festivals": [
+      {
+        "name": "Vaikunta Ekadasi",
+        "when": "December-January",
+        "desc": "Devotees pass through the temple's Paramapada Vasal gateway."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional dress encouraged, especially in inner precincts.",
+      "Cloak rooms available near the main entrance towers."
+    ]
+  },
+  {
+    "id": "arunachaleswarar-temple",
+    "name": "Arunachaleswarar Temple",
+    "city": "Tiruvannamalai",
+    "state": "Tamil Nadu",
+    "deity": "Lord Shiva",
+    "tag": "Pancha Bhoota Stalam",
+    "desc": "A major Shiva temple at the base of the sacred Arunachala hill, one of the Pancha Bhoota Stalams.",
+    "history": "Representing the element of fire among the five elemental Shiva shrines, the temple has been expanded by successive dynasties and is closely tied to the practice of circling the Arunachala hill.",
+    "rituals": "The temple's Karthigai Deepam festival lights a giant beacon visible for miles.",
+    "ritualTags": [
+      "Giri Pradakshina",
+      "Daily abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Karthigai Deepam",
+        "when": "November-December",
+        "desc": "A massive beacon is lit atop Arunachala hill, visible across the region."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:30 AM - 12:30 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest clothing expected.",
+      "Hill circumambulation is a multi-hour walk; carry water and footwear suited to the path."
+    ]
+  },
+  {
+    "id": "nataraja-temple",
+    "name": "Nataraja Temple",
+    "city": "Chidambaram",
+    "state": "Tamil Nadu",
+    "deity": "Lord Shiva",
+    "tag": "Dravidian",
+    "desc": "A unique temple where Shiva is worshipped in his cosmic dancer form, Nataraja.",
+    "history": "Patronised extensively by the Chola dynasty, the temple is distinguished by its golden-roofed Chit Sabha shrine and its centrality to classical Bharatanatyam dance tradition.",
+    "rituals": "Worship includes ritual dance elements reflecting the temple's link to Nataraja.",
+    "ritualTags": [
+      "Ardra Darshan"
+    ],
+    "festivals": [
+      {
+        "name": "Ardra Darshanam",
+        "when": "December-January",
+        "desc": "Marks the cosmic dance of Nataraja and draws major crowds."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:30 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional dress is customary.",
+      "Inner sanctum viewing areas can be crowded during festival days."
+    ]
+  },
+  {
+    "id": "arulmigu-dhandayuthapani-temple",
+    "name": "Arulmigu Dhandayuthapani Temple",
+    "city": "Palani",
+    "state": "Tamil Nadu",
+    "deity": "Lord Murugan",
+    "tag": "Shaiva",
+    "desc": "A hill shrine to Lord Murugan reached by foot, cable car, or winch railway.",
+    "history": "One of the six abodes of Murugan, the hill temple is associated with the legend of Murugan renouncing his princely status, and remains among the most visited Murugan shrines in the south.",
+    "rituals": "Devotees often climb the hill barefoot as an act of devotion.",
+    "ritualTags": [
+      "Abhishekam with panchamritam",
+      "Kavadi offering"
+    ],
+    "festivals": [
+      {
+        "name": "Thaipusam",
+        "when": "January-February",
+        "desc": "Marked by kavadi processions and large pilgrim gatherings."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Cable car and winch railway tickets available for those not climbing on foot.",
+      "Simple, modest attire is customary for the climb."
+    ]
+  },
+  {
+    "id": "velankanni-basilica",
+    "name": "Velankanni Basilica",
+    "city": "Velankanni",
+    "state": "Tamil Nadu",
+    "deity": "Lord Vishnu",
+    "tag": "Heritage shrine",
+    "desc": "A major Christian pilgrimage basilica on the Tamil Nadu coast, included for its place in the region's broader devotional landscape.",
+    "history": "While primarily a Marian shrine rather than a Hindu temple, Velankanni draws devotees of multiple faiths and is included here as a notable devotional site on the eastern coastline.",
+    "rituals": "Daily mass and a major annual feast draw pilgrims of many backgrounds.",
+    "ritualTags": [
+      "Candle offering"
+    ],
+    "festivals": [
+      {
+        "name": "Velankanni Feast",
+        "when": "September",
+        "desc": "An eleven-day festival drawing large interfaith crowds."
+      }
+    ],
+    "timings": [
+      [
+        "Daily mass",
+        "6:00 AM - 7:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire requested.",
+      "Large crowds during the September feast; plan accordingly."
+    ]
+  },
+  {
+    "id": "guruvayur-sri-krishna-temple",
+    "name": "Guruvayur Sri Krishna Temple",
+    "city": "Guruvayur",
+    "state": "Kerala",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "One of Kerala's most revered Krishna shrines, known for its elephant processions.",
+    "history": "Referred to as 'Bhuloka Vaikunta' (Vaikunta on earth) in regional tradition, the temple has been rebuilt several times after fires, and maintains one of the largest captive elephant herds in India for ceremonial use.",
+    "rituals": "Elephant processions and a five-time daily worship cycle define temple life here.",
+    "ritualTags": [
+      "Seeveli procession",
+      "Thulabharam"
+    ],
+    "festivals": [
+      {
+        "name": "Guruvayur Ekadasi",
+        "when": "November-December",
+        "desc": "A major ten-day festival with cultural performances and processions."
+      }
+    ],
+    "timings": [
+      [
+        "Nirmalya darshan",
+        "3:00 AM - 3:30 AM"
+      ],
+      [
+        "Morning darshan",
+        "4:00 AM - 11:30 AM"
+      ],
+      [
+        "Evening darshan",
+        "4:30 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional Kerala dress (mundu/saree) required for entry.",
+      "Non-Hindus are not permitted entry as per temple custom.",
+      "Phones and cameras must be deposited outside."
+    ]
+  },
+  {
+    "id": "sabarimala-temple",
+    "name": "Sabarimala Temple",
+    "city": "Sabarimala",
+    "state": "Kerala",
+    "deity": "Lord Ayyappan",
+    "tag": "Hill shrine",
+    "desc": "A forest hill shrine reached by a steep trek, open only during specific pilgrimage seasons.",
+    "history": "Set deep in the Periyar Tiger Reserve, the shrine is reached after a 41-day vow of austerity observed by pilgrims, who climb the sacred 18 steps barefoot to enter the sanctum.",
+    "rituals": "Pilgrims undertake a 41-day vrata before the climb; the sanctum opens only on specific days.",
+    "ritualTags": [
+      "41-day vrata",
+      "18 sacred steps",
+      "Makaravilakku ritual"
+    ],
+    "festivals": [
+      {
+        "name": "Makaravilakku",
+        "when": "Mid-January",
+        "desc": "Marks the close of the main pilgrim season with a celestial light viewing."
+      }
+    ],
+    "timings": [
+      [
+        "Mandala season",
+        "Mid-November - December"
+      ],
+      [
+        "Makaravilakku season",
+        "Mid-January"
+      ],
+      [
+        "Monthly pooja days",
+        "First five days of each Malayalam month"
+      ]
+    ],
+    "guidelines": [
+      "Only pilgrims observing the 41-day vrata may climb the 18 steps.",
+      "Black or blue traditional attire is customary.",
+      "Temple is closed outside designated pilgrimage periods; check official dates before travel."
+    ]
+  },
+  {
+    "id": "padmanabhaswamy-temple",
+    "name": "Padmanabhaswamy Temple",
+    "city": "Thiruvananthapuram",
+    "state": "Kerala",
+    "deity": "Lord Vishnu",
+    "tag": "Vaishnavite",
+    "desc": "A richly endowed Vishnu temple where the deity reclines in Anantashayana posture.",
+    "history": "With roots possibly over a thousand years old, the temple's present structure dates largely to the Travancore royal era, and it gained global attention after vaults of historic treasure were discovered within its walls.",
+    "rituals": "Worship follows strict orthodox Vaishnava tradition with entry restrictions.",
+    "ritualTags": [
+      "Anantashayana worship",
+      "Murajapam"
+    ],
+    "festivals": [
+      {
+        "name": "Painkuni festival",
+        "when": "March-April",
+        "desc": "A ten-day temple festival with processions."
+      },
+      {
+        "name": "Alpashy festival",
+        "when": "October-November",
+        "desc": "A major procession festival held biannually."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "4:30 AM - 11:30 AM"
+      ],
+      [
+        "Evening darshan",
+        "5:00 PM - 7:20 PM"
+      ]
+    ],
+    "guidelines": [
+      "Strict traditional dress code: dhoti for men, saree or similar for women.",
+      "Entry restricted to practising Hindus.",
+      "Electronics must be deposited before entry."
+    ]
+  },
+  {
+    "id": "sree-padmanabhaswamy-nearby-sri-krishna-temple-kottayam",
+    "name": "Sree Padmanabhaswamy nearby Sri Krishna Temple, Kottayam",
+    "city": "Kottayam",
+    "state": "Kerala",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A historic Krishna shrine known for its mural paintings in classical Kerala style.",
+    "history": "Established under local Travancore patronage, the temple is noted for its preserved wall murals depicting Krishna legends, a tradition shared with several Kerala temples of the period.",
+    "rituals": "Daily worship follows the Kerala Tantric tradition with floral offerings.",
+    "ritualTags": [
+      "Pushpanjali"
+    ],
+    "festivals": [
+      {
+        "name": "Ashtami Rohini",
+        "when": "August-September",
+        "desc": "Celebrates Krishna's birth with night-long observances."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 11:00 AM"
+      ],
+      [
+        "Evening darshan",
+        "5:00 PM - 8:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional Kerala dress preferred.",
+      "Murals may not be photographed with flash."
+    ]
+  },
+  {
+    "id": "krishna-matha",
+    "name": "Krishna Matha",
+    "city": "Udupi",
+    "state": "Karnataka",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A Krishna shrine founded by the philosopher-saint Madhvacharya, central to the Dvaita tradition.",
+    "history": "Founded by Madhvacharya in the 13th century, the temple is the spiritual seat of the Dvaita Vedanta tradition and is uniquely managed by eight monastic houses (ashta mathas) in rotation.",
+    "rituals": "Daily worship is conducted by the presiding swami of the ashta matha currently in charge.",
+    "ritualTags": [
+      "Paryaya ceremony",
+      "Annadanam"
+    ],
+    "festivals": [
+      {
+        "name": "Paryaya Mahotsava",
+        "when": "January (biennial)",
+        "desc": "Marks the ceremonial transfer of temple management."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:30 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional dress recommended.",
+      "Free meals are served to all visitors regardless of background."
+    ]
+  },
+  {
+    "id": "chamundeshwari-temple",
+    "name": "Chamundeshwari Temple",
+    "city": "Mysuru",
+    "state": "Karnataka",
+    "deity": "Goddess Shakti",
+    "tag": "Shakti Peetha",
+    "desc": "A hilltop goddess temple overlooking Mysuru, one of the Shakti Peethas.",
+    "history": "Perched atop Chamundi Hill, the temple has been patronised by the Wodeyar dynasty for centuries, with the present gopuram added in the 19th century under royal sponsorship.",
+    "rituals": "Daily worship intensifies dramatically during the city's renowned Navaratri celebrations.",
+    "ritualTags": [
+      "Daily abhishekam",
+      "Navaratri illumination"
+    ],
+    "festivals": [
+      {
+        "name": "Mysuru Navaratri (Dasara)",
+        "when": "September-October",
+        "desc": "A state-level festival with processions and illuminated celebrations centred on the temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "7:30 AM - 2:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:30 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Hill can be reached by road, steps, or the funicular-style approach.",
+      "Modest clothing expected."
+    ]
+  },
+  {
+    "id": "murudeshwar-temple",
+    "name": "Murudeshwar Temple",
+    "city": "Murudeshwar",
+    "state": "Karnataka",
+    "deity": "Lord Shiva",
+    "tag": "Modern shrine",
+    "desc": "Home to one of the world's tallest Shiva statues, set on a coastal hillock.",
+    "history": "Built in its current grand form in the late 20th century around an ancient shrine, the temple complex includes a towering 20-storey gopuram and a giant Shiva statue visible from the Arabian Sea.",
+    "rituals": "Daily worship is accompanied by a popular visitor program up the gopuram tower.",
+    "ritualTags": [
+      "Daily abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "Special night worship draws large coastal crowds."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Elevator tickets for the gopuram viewing deck are sold separately.",
+      "Modest attire expected on temple grounds."
+    ]
+  },
+  {
+    "id": "virupaksha-temple",
+    "name": "Virupaksha Temple",
+    "city": "Hampi",
+    "state": "Karnataka",
+    "deity": "Lord Shiva",
+    "tag": "UNESCO site",
+    "desc": "An ancient, continuously active temple within the UNESCO-listed ruins of Hampi.",
+    "history": "One of the oldest functioning temples in India, it predates the Vijayanagara empire and survived the empire's fall, remaining in active worship within what is now a vast archaeological site.",
+    "rituals": "Daily worship continues much as it has for centuries, alongside heritage tourism.",
+    "ritualTags": [
+      "Daily pooja"
+    ],
+    "festivals": [
+      {
+        "name": "Virupaksha Chariot Festival",
+        "when": "February",
+        "desc": "An annual chariot procession through Hampi Bazaar."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Heritage site entry rules apply alongside temple etiquette.",
+      "Permitted in courtyards; flash discouraged near the sanctum."
+    ]
+  },
+  {
+    "id": "tirumala-venkateswara-temple",
+    "name": "Tirumala Venkateswara Temple",
+    "city": "Tirupati",
+    "state": "Andhra Pradesh",
+    "deity": "Lord Venkateswara (Vishnu)",
+    "tag": "Vaishnavite",
+    "desc": "Set atop the Tirumala hills, this is among the most visited pilgrimage sites in the world.",
+    "history": "Dating back over a thousand years with continuous patronage from successive dynasties, the temple is renowned for the daily Suprabhatam wake-up hymn and its tradition of devotees offering their hair as a vow.",
+    "rituals": "The day opens with Suprabhatam, followed by abhishekams and processions.",
+    "ritualTags": [
+      "Suprabhatam",
+      "Tonsuring",
+      "Laddu prasadam"
+    ],
+    "festivals": [
+      {
+        "name": "Brahmotsavam",
+        "when": "September-October",
+        "desc": "A nine-day festival with daily processions through the temple town."
+      },
+      {
+        "name": "Vaikunta Ekadasi",
+        "when": "December-January",
+        "desc": "Devotees pass through the Vaikunta Dwaram gateway."
+      }
+    ],
+    "timings": [
+      [
+        "Suprabhatam",
+        "2:30 AM - 3:00 AM"
+      ],
+      [
+        "Sarva Darshan",
+        "Most hours, token-based queues"
+      ],
+      [
+        "Night closing",
+        "1:00 AM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional or formal attire only.",
+      "Electronic devices not allowed past the security checkpoint.",
+      "Special-entry and free darshan queues are managed separately."
+    ]
+  },
+  {
+    "id": "kanaka-durga-temple",
+    "name": "Kanaka Durga Temple",
+    "city": "Vijayawada",
+    "state": "Andhra Pradesh",
+    "deity": "Goddess Durga",
+    "tag": "Shakti Peetha",
+    "desc": "A hilltop goddess temple on the banks of the Krishna river, one of the most visited in the state.",
+    "history": "Believed to be a self-manifested (swayambhu) shrine atop Indrakeeladri hill, the temple is closely linked to Vijayawada's identity and draws especially large crowds during Dasara.",
+    "rituals": "The goddess is worshipped in nine different forms across Navaratri.",
+    "ritualTags": [
+      "Navaratri Alankaram"
+    ],
+    "festivals": [
+      {
+        "name": "Dasara",
+        "when": "September-October",
+        "desc": "One of Andhra Pradesh's largest festival gatherings, centred on this hill shrine."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Ghat road and ropeway both lead to the hilltop temple.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "srisailam-mallikarjuna-temple",
+    "name": "Srisailam Mallikarjuna Temple",
+    "city": "Srisailam",
+    "state": "Andhra Pradesh",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "A Jyotirlinga shrine set on a forested hill above the Krishna river gorge.",
+    "history": "One of the twelve Jyotirlingas and also a Shakti Peetha, the temple's fortified outer walls and carved pillars reflect patronage from the Vijayanagara and Reddy dynasties.",
+    "rituals": "Both Shiva and Shakti worship traditions are observed at this dual-significance site.",
+    "ritualTags": [
+      "Daily abhishekam",
+      "Mallika Pushpa offering"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "A major multi-day festival drawing large crowds."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "4:30 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:30 PM - 9:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Forest reserve permits may apply for surrounding nature areas.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "yadagirigutta-lakshmi-narasimha-temple",
+    "name": "Yadagirigutta Lakshmi Narasimha Temple",
+    "city": "Yadagirigutta",
+    "state": "Telangana",
+    "deity": "Lord Vishnu",
+    "tag": "Vaishnavite",
+    "desc": "A hill cave shrine to Narasimha, recently developed into a major temple township.",
+    "history": "Centred on a cave where Narasimha is said to have appeared to a sage, the shrine has been substantially expanded in recent years into a large multi-shrine complex.",
+    "rituals": "Daily worship includes both the original cave shrine and the newer main temple.",
+    "ritualTags": [
+      "Cave shrine worship",
+      "Kalyanam"
+    ],
+    "festivals": [
+      {
+        "name": "Brahmotsavam",
+        "when": "March-April",
+        "desc": "The temple's principal annual festival with processions."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Recently expanded complex has dedicated queue and parking facilities.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "bhadrachalam-temple",
+    "name": "Bhadrachalam Temple",
+    "city": "Bhadrachalam",
+    "state": "Telangana",
+    "deity": "Lord Rama",
+    "tag": "Vaishnavite",
+    "desc": "A Rama temple on the Godavari river, associated with the devotee-poet Bhadrachala Ramadas.",
+    "history": "Built in its present form in the 17th century with patronage tied to the devotee Ramadas, the temple is a major Rama Navami pilgrimage centre on the banks of the Godavari.",
+    "rituals": "The temple's Rama Navami celebration includes a riverside Seetarama Kalyanam.",
+    "ritualTags": [
+      "Seetarama Kalyanam",
+      "Godavari aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Rama Navami",
+        "when": "March-April",
+        "desc": "The temple's largest festival, centred on the divine wedding ceremony."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "4:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "River ghats nearby are used for ritual bathing before darshan.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "somnath-temple",
+    "name": "Somnath Temple",
+    "city": "Veraval",
+    "state": "Gujarat",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "The first of the twelve Jyotirlingas, rebuilt several times and standing on the Arabian Sea coast.",
+    "history": "Mentioned in ancient texts and rebuilt multiple times after historical destruction, the present structure was reconstructed in the Chaulukya style in the mid-20th century, sitting directly on the shoreline.",
+    "rituals": "Five daily aartis are performed, and an evening sound-and-light show narrates the temple's history.",
+    "ritualTags": [
+      "Five daily aartis",
+      "Rudrabhishek"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "The temple's largest gathering, with an all-night vigil."
+      },
+      {
+        "name": "Kartik Purnima",
+        "when": "November",
+        "desc": "Marked with a special evening aarti by the sea."
+      }
+    ],
+    "timings": [
+      [
+        "Darshan opens",
+        "6:00 AM"
+      ],
+      [
+        "Midday aarti",
+        "12:00 PM"
+      ],
+      [
+        "Darshan closes",
+        "9:00 PM"
+      ],
+      [
+        "Light & sound show",
+        "7:45 PM - 8:45 PM"
+      ]
+    ],
+    "guidelines": [
+      "Mobile phones and cameras not allowed inside the sanctum.",
+      "Modest dress recommended.",
+      "Locker facility available near the entrance."
+    ]
+  },
+  {
+    "id": "dwarkadhish-temple",
+    "name": "Dwarkadhish Temple",
+    "city": "Dwarka",
+    "state": "Gujarat",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A five-storey Krishna shrine in one of Hinduism's seven sacred cities.",
+    "history": "Believed to stand near the site of Krishna's ancient kingdom, the current structure dates to the 15th-16th centuries, with a flag changed multiple times daily atop its towering spire.",
+    "rituals": "The temple flag is ceremonially changed several times each day.",
+    "ritualTags": [
+      "Flag ceremony",
+      "Mangala aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Janmashtami",
+        "when": "August-September",
+        "desc": "Krishna's birth celebration, the temple's largest annual event."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:30 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "5:00 PM - 9:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Traditional dress preferred.",
+      "Bags and electronics must be left at counters outside."
+    ]
+  },
+  {
+    "id": "akshardham-gandhinagar",
+    "name": "Akshardham Gandhinagar",
+    "city": "Ahmedabad",
+    "state": "Gujarat",
+    "deity": "Lord Swaminarayan",
+    "tag": "Modern shrine",
+    "desc": "A large Swaminarayan cultural and spiritual complex near Ahmedabad.",
+    "history": "Built in the late 20th century using traditional stone-carving craftsmanship, the complex serves as both an active shrine and a cultural exhibition centre for Swaminarayan teachings.",
+    "rituals": "Daily aarti is conducted alongside cultural and exhibition programs for visitors.",
+    "ritualTags": [
+      "Daily aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Diwali illumination",
+        "when": "October-November",
+        "desc": "The complex is lit extensively for the festival."
+      }
+    ],
+    "timings": [
+      [
+        "Complex opens",
+        "9:30 AM"
+      ],
+      [
+        "Complex closes",
+        "6:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Phones and bags must be deposited at the cloak counter.",
+      "Closed on Mondays."
+    ]
+  },
+  {
+    "id": "palitana-jain-temples",
+    "name": "Palitana Jain Temples",
+    "city": "Palitana",
+    "state": "Gujarat",
+    "deity": "Lord Shiva",
+    "tag": "Hill shrine",
+    "desc": "A cluster of over 800 Jain temples on Shatrunjaya hill, among the holiest Jain pilgrimage sites.",
+    "history": "Built and expanded over nearly a thousand years, the hill hosts hundreds of marble temples dedicated to the Jain Tirthankaras, reached by a steep climb of over 3,500 steps.",
+    "rituals": "Pilgrims observe strict Jain dietary and conduct rules during the climb and visit.",
+    "ritualTags": [
+      "Tirthankara worship"
+    ],
+    "festivals": [
+      {
+        "name": "Paryushana",
+        "when": "August-September",
+        "desc": "A major Jain observance period of fasting and reflection."
+      }
+    ],
+    "timings": [
+      [
+        "Hill access opens",
+        "6:00 AM"
+      ],
+      [
+        "Hill access closes",
+        "7:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "No food, leather goods, or non-vegetarian items permitted on the hill.",
+      "Modest, simple attire expected throughout the climb."
+    ]
+  },
+  {
+    "id": "shirdi-sai-baba-temple",
+    "name": "Shirdi Sai Baba Temple",
+    "city": "Shirdi",
+    "state": "Maharashtra",
+    "deity": "Lord Vishnu",
+    "tag": "Modern shrine",
+    "desc": "The samadhi shrine of Sai Baba, one of the most visited devotional sites in India.",
+    "history": "Built around the resting place of the saint Sai Baba after his passing in 1918, the shrine draws devotees across religious lines and has grown into one of India's largest pilgrimage townships.",
+    "rituals": "Daily aartis are held at fixed hours, with the udi (sacred ash) distributed to devotees.",
+    "ritualTags": [
+      "Udi distribution",
+      "Dwarka Mai darshan"
+    ],
+    "festivals": [
+      {
+        "name": "Ram Navami",
+        "when": "March-April",
+        "desc": "Celebrated with special significance owing to Sai Baba's own observance of it."
+      },
+      {
+        "name": "Punyatithi",
+        "when": "October",
+        "desc": "Marks the saint's passing, with large gatherings."
+      }
+    ],
+    "timings": [
+      [
+        "Kakad Aarti",
+        "4:30 AM"
+      ],
+      [
+        "Madhyan Aarti",
+        "12:00 PM"
+      ],
+      [
+        "Shej Aarti",
+        "10:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Cameras and large bags not allowed inside the main shrine.",
+      "Online token booking recommended to reduce wait times."
+    ]
+  },
+  {
+    "id": "siddhivinayak-temple",
+    "name": "Siddhivinayak Temple",
+    "city": "Mumbai",
+    "state": "Maharashtra",
+    "deity": "Lord Ganesha",
+    "tag": "Modern shrine",
+    "desc": "One of Mumbai's most visited Ganesha shrines, known for long Tuesday queues.",
+    "history": "Originally a small shrine built in 1801, the temple was substantially rebuilt and expanded in recent decades as devotion to it grew, particularly among Mumbai's business community.",
+    "rituals": "Tuesdays draw especially large crowds, considered an auspicious day for Ganesha worship.",
+    "ritualTags": [
+      "Sankashti Chaturthi worship"
+    ],
+    "festivals": [
+      {
+        "name": "Ganesh Chaturthi",
+        "when": "August-September",
+        "desc": "One of Mumbai's largest festivals, with the temple as a key focal point."
+      }
+    ],
+    "timings": [
+      [
+        "Temple opens",
+        "5:30 AM"
+      ],
+      [
+        "Temple closes",
+        "9:50 PM"
+      ]
+    ],
+    "guidelines": [
+      "Phones must be deposited at counters before entering.",
+      "Tuesday queues can run several hours; weekday mornings are quieter."
+    ]
+  },
+  {
+    "id": "trimbakeshwar-temple",
+    "name": "Trimbakeshwar Temple",
+    "city": "Nashik",
+    "state": "Maharashtra",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "A Jyotirlinga temple near the source of the Godavari river, built under Peshwa patronage.",
+    "history": "Constructed by Peshwa Balaji Baji Rao in the 18th century, the temple's lingam is unusual for having three faces representing Brahma, Vishnu, and Shiva, and stands near the river's sacred source.",
+    "rituals": "The temple is a key stop on the Godavari river pilgrimage circuit.",
+    "ritualTags": [
+      "Tripundra abhishekam",
+      "Narayan Nagbali"
+    ],
+    "festivals": [
+      {
+        "name": "Kumbh Mela",
+        "when": "Periodic, every 12 years",
+        "desc": "Nashik hosts one of the four major Kumbh Mela gatherings, centred near this temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:30 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Sanctum entry for non-Hindus may be restricted as per local custom.",
+      "Traditional dress preferred for ritual participants."
+    ]
+  },
+  {
+    "id": "vithoba-temple",
+    "name": "Vithoba Temple",
+    "city": "Pandharpur",
+    "state": "Maharashtra",
+    "deity": "Lord Vithoba (Vishnu)",
+    "tag": "Vaishnavite",
+    "desc": "The spiritual centre of Maharashtra's Bhakti movement, visited by lakhs on foot pilgrimage.",
+    "history": "Central to the Varkari Bhakti tradition, the temple is the destination of a famous annual foot pilgrimage (wari) undertaken by hundreds of thousands of devotees from across the state.",
+    "rituals": "The Ashadhi Ekadasi pilgrimage brings massive walking processions to the temple.",
+    "ritualTags": [
+      "Wari pilgrimage",
+      "Kakada Aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Ashadhi Ekadasi",
+        "when": "June-July",
+        "desc": "The temple's largest gathering, marking the culmination of the Varkari pilgrimage."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "4:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Expect very large crowds during Ekadasi; plan well ahead.",
+      "Simple traditional dress is customary among pilgrims."
+    ]
+  },
+  {
+    "id": "basilica-of-bom-jesus",
+    "name": "Basilica of Bom Jesus",
+    "city": "Old Goa",
+    "state": "Goa",
+    "deity": "Lord Vishnu",
+    "tag": "UNESCO site",
+    "desc": "A UNESCO-listed basilica included here as a major devotional landmark of Goa, alongside the state's Hindu temple heritage.",
+    "history": "Completed in 1605, the basilica holds the remains of St. Francis Xavier and is one of the oldest churches in India, reflecting the state's layered devotional history.",
+    "rituals": "Regular mass and a major decennial exposition of relics draw global visitors.",
+    "ritualTags": [
+      "Feast veneration"
+    ],
+    "festivals": [
+      {
+        "name": "Feast of St. Francis Xavier",
+        "when": "December",
+        "desc": "Draws large crowds from Goa and beyond."
+      }
+    ],
+    "timings": [
+      [
+        "Daily mass",
+        "7:00 AM - 6:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire required inside the basilica.",
+      "Permitted in most areas, restricted during services."
+    ]
+  },
+  {
+    "id": "brahma-temple",
+    "name": "Brahma Temple",
+    "city": "Pushkar",
+    "state": "Rajasthan",
+    "deity": "Lord Brahma",
+    "tag": "Heritage shrine",
+    "desc": "One of the very few temples in India dedicated to Brahma, beside the sacred Pushkar lake.",
+    "history": "Built in its current form around the 14th century, the temple is one of the rare active shrines to Brahma in India, owing to a mythological curse limiting his worship elsewhere.",
+    "rituals": "Pilgrims typically bathe in Pushkar lake before visiting the temple.",
+    "ritualTags": [
+      "Lake bathing",
+      "Daily aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Pushkar Mela",
+        "when": "October-November",
+        "desc": "A major camel fair and pilgrimage festival coinciding with Kartik Purnima."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire expected.",
+      "Restricted inside the inner sanctum."
+    ]
+  },
+  {
+    "id": "govind-dev-ji-temple",
+    "name": "Govind Dev Ji Temple",
+    "city": "Jaipur",
+    "state": "Rajasthan",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A royal Krishna temple inside Jaipur's City Palace complex, built by the city's founder.",
+    "history": "Established by Sawai Jai Singh II, the temple's idol is believed to be the same one originally worshipped by Krishna's great-grandson, brought from Vrindavan, and remains closely tied to the Jaipur royal family.",
+    "rituals": "The temple observes seven darshans daily, each with curtains opened briefly for viewing.",
+    "ritualTags": [
+      "Seven daily darshans"
+    ],
+    "festivals": [
+      {
+        "name": "Janmashtami",
+        "when": "August-September",
+        "desc": "One of the temple's most heavily attended occasions."
+      }
+    ],
+    "timings": [
+      [
+        "Mangala darshan",
+        "5:00 AM"
+      ],
+      [
+        "Shringar darshan",
+        "7:30 AM"
+      ],
+      [
+        "Sandhya darshan",
+        "6:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire expected.",
+      "Darshan windows are brief; check timing boards on arrival."
+    ]
+  },
+  {
+    "id": "shrinathji-temple",
+    "name": "Shrinathji Temple",
+    "city": "Nathdwara",
+    "state": "Rajasthan",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A major Pushti Marg Krishna shrine, considered one of the wealthiest temples in Rajasthan.",
+    "history": "Founded in the 17th century after the deity's idol was moved from Mathura to protect it, the temple became central to the Pushti Marg sect founded by Vallabhacharya.",
+    "rituals": "The temple observes eight daily darshans (ashta-yam seva) following Pushti Marg tradition.",
+    "ritualTags": [
+      "Ashta-yam seva"
+    ],
+    "festivals": [
+      {
+        "name": "Annakut",
+        "when": "October-November",
+        "desc": "A festival featuring an enormous food offering display."
+      }
+    ],
+    "timings": [
+      [
+        "Mangala darshan",
+        "Early morning, seasonal timing"
+      ],
+      [
+        "Various darshans",
+        "Throughout the day per ashta-yam schedule"
+      ]
+    ],
+    "guidelines": [
+      "Non-Hindus may face entry restrictions as per temple custom.",
+      "Phones and cameras not permitted inside."
+    ]
+  },
+  {
+    "id": "dilwara-temples",
+    "name": "Dilwara Temples",
+    "city": "Mount Abu",
+    "state": "Rajasthan",
+    "deity": "Lord Shiva",
+    "tag": "Heritage shrine",
+    "desc": "A cluster of Jain temples famed for extraordinarily intricate marble carving.",
+    "history": "Built between the 11th and 13th centuries, the temples are renowned for ceilings and pillars carved with a delicacy that belies the stone medium, considered among the finest examples of Jain temple art.",
+    "rituals": "Active worship continues alongside heavy heritage tourist visitation.",
+    "ritualTags": [
+      "Tirthankara worship"
+    ],
+    "festivals": [],
+    "timings": [
+      [
+        "Temple opens (non-Jain visitors)",
+        "12:00 PM"
+      ],
+      [
+        "Temple closes",
+        "6:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Strictly prohibited inside all temple halls.",
+      "Leather items not permitted inside.",
+      "Visiting hours for non-Jain tourists are limited compared to worship hours."
+    ]
+  },
+  {
+    "id": "kashi-vishwanath-temple",
+    "name": "Kashi Vishwanath Temple",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "One of the holiest Shiva shrines, located on the bank of the Ganges in India's oldest living city.",
+    "history": "The current structure dates to the late 18th century, with golden domes added later. Recently connected to the Ganges ghats by a wide pedestrian corridor, the temple is among the most significant sites in Shaivism.",
+    "rituals": "The day begins with the Mangala Aarti before sunrise and closes with the Shringar Aarti at night.",
+    "ritualTags": [
+      "Mangala Aarti",
+      "Shringar Aarti",
+      "Rudrabhishek"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "Devotees queue through the night across the decorated corridor."
+      },
+      {
+        "name": "Shravan Maas Mondays",
+        "when": "July-August",
+        "desc": "Each Monday of the holy month draws large crowds for abhishekam."
+      }
+    ],
+    "timings": [
+      [
+        "Mangala Aarti",
+        "3:00 AM - 4:00 AM"
+      ],
+      [
+        "General darshan",
+        "4:00 AM - 11:00 PM"
+      ],
+      [
+        "Shringar/Bhog Aarti",
+        "9:00 PM - 10:15 PM"
+      ]
+    ],
+    "guidelines": [
+      "Phones must be deposited at cloak rooms outside the corridor.",
+      "Leather items are not permitted inside.",
+      "Long queues are common; arrive early and follow the one-way corridor route."
+    ]
+  },
+  {
+    "id": "kashi-vishwanath-nearby-banke-bihari-temple",
+    "name": "Kashi Vishwanath nearby Banke Bihari Temple",
+    "city": "Vrindavan",
+    "state": "Uttar Pradesh",
+    "deity": "Lord Krishna",
+    "tag": "Vaishnavite",
+    "desc": "A beloved Krishna shrine known for its sudden curtain-opening darshan style.",
+    "history": "Established in the 19th century, the temple's distinctive practice of briefly opening and closing curtains during darshan, rather than continuous viewing, has made it one of Vrindavan's most visited shrines.",
+    "rituals": "Darshan occurs in short curtain-opened bursts throughout the day rather than continuous viewing.",
+    "ritualTags": [
+      "Curtain darshan"
+    ],
+    "festivals": [
+      {
+        "name": "Janmashtami",
+        "when": "August-September",
+        "desc": "One of the most heavily attended occasions at the temple."
+      },
+      {
+        "name": "Holi",
+        "when": "March",
+        "desc": "Vrindavan's region-wide Holi celebrations centre partly on this temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "7:45 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "5:30 PM - 9:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Crowds can be intense; avoid carrying valuables.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "ram-janmabhoomi-temple",
+    "name": "Ram Janmabhoomi Temple",
+    "city": "Ayodhya",
+    "state": "Uttar Pradesh",
+    "deity": "Lord Rama",
+    "tag": "Vaishnavite",
+    "desc": "A newly built temple marking the traditionally held birthplace of Lord Rama.",
+    "history": "Constructed following a long-running legal and historical process concluding in the early 21st century, the temple was consecrated in 2024 and has rapidly become one of India's most visited pilgrimage sites.",
+    "rituals": "Daily aarti and darshan are conducted on a structured schedule for the large daily pilgrim volume.",
+    "ritualTags": [
+      "Daily aarti",
+      "Shringar"
+    ],
+    "festivals": [
+      {
+        "name": "Ram Navami",
+        "when": "March-April",
+        "desc": "The temple's largest annual gathering, marking Rama's birth."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:30 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "2:00 PM - 7:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Phones and bags are not permitted inside; cloak facilities are available.",
+      "Free darshan passes can be booked online in advance to reduce wait times."
+    ]
+  },
+  {
+    "id": "sankat-mochan-hanuman-temple",
+    "name": "Sankat Mochan Hanuman Temple",
+    "city": "Varanasi",
+    "state": "Uttar Pradesh",
+    "deity": "Lord Vishnu",
+    "tag": "Vaishnavite",
+    "desc": "A widely visited Hanuman shrine associated with the poet-saint Tulsidas.",
+    "history": "Believed to have been established by Tulsidas, the author of the Ramcharitmanas, the temple remains closely linked with his legacy and is known for its resident langur monkeys considered devotees of Hanuman.",
+    "rituals": "Tuesday and Saturday worship draws particularly large crowds, days considered auspicious for Hanuman.",
+    "ritualTags": [
+      "Sundarkand recitation"
+    ],
+    "festivals": [
+      {
+        "name": "Hanuman Jayanti",
+        "when": "March-April",
+        "desc": "Marks Hanuman's birth with continuous worship and recitation."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 10:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Visitors should be mindful of resident monkeys on the grounds.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "har-ki-pauri-ganga-aarti-ghat",
+    "name": "Har Ki Pauri & Ganga Aarti Ghat",
+    "city": "Haridwar",
+    "state": "Uttarakhand",
+    "deity": "Lord Vishnu",
+    "tag": "Heritage shrine",
+    "desc": "The site of Haridwar's iconic nightly Ganga Aarti, a gateway to the Himalayan pilgrimage circuit.",
+    "history": "Believed to mark a footprint of Vishnu, the ghat has been a centre of river worship for centuries and now hosts one of India's most photographed evening aarti ceremonies.",
+    "rituals": "The nightly Ganga Aarti involves floating lamps and synchronized chanting along the riverbank.",
+    "ritualTags": [
+      "Ganga Aarti",
+      "Deepdaan"
+    ],
+    "festivals": [
+      {
+        "name": "Kumbh Mela",
+        "when": "Periodic, every 12 years",
+        "desc": "Haridwar hosts one of the four major Kumbh gatherings."
+      }
+    ],
+    "timings": [
+      [
+        "Ganga Aarti",
+        "6:00 PM - 7:00 PM (seasonal)"
+      ]
+    ],
+    "guidelines": [
+      "Arrive at least 30 minutes early for a good viewing spot at the aarti.",
+      "Keep valuables secure in the dense evening crowds."
+    ]
+  },
+  {
+    "id": "parmarth-niketan-ganga-aarti",
+    "name": "Parmarth Niketan Ganga Aarti",
+    "city": "Rishikesh",
+    "state": "Uttarakhand",
+    "deity": "Lord Shiva",
+    "tag": "Heritage shrine",
+    "desc": "A widely attended evening Ganga Aarti hosted by an ashram on the riverbank at Rishikesh.",
+    "history": "Developed as part of a modern ashram movement along the Ganges, the nightly aarti here has become one of Rishikesh's defining devotional experiences for visitors and yoga pilgrims alike.",
+    "rituals": "The evening aarti includes chanting, music, and lamp offerings open to all visitors.",
+    "ritualTags": [
+      "Evening Aarti"
+    ],
+    "festivals": [
+      {
+        "name": "International Yoga Festival",
+        "when": "March",
+        "desc": "A week-long event held in coordination with area ashrams."
+      }
+    ],
+    "timings": [
+      [
+        "Ganga Aarti",
+        "5:30 PM - 6:30 PM (seasonal)"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire requested for ashram premises.",
+      "Seating fills quickly; arrive early for the evening ceremony."
+    ]
+  },
+  {
+    "id": "badrinath-temple",
+    "name": "Badrinath Temple",
+    "city": "Badrinath",
+    "state": "Uttarakhand",
+    "deity": "Lord Badrinath (Vishnu)",
+    "tag": "Char Dham",
+    "desc": "One of the four Char Dham shrines, set high in the Himalayas and open only part of the year.",
+    "history": "Associated with the philosopher Adi Shankaracharya's revival of the site, the temple sits near the source of the Alaknanda river and closes for winter when snow makes the route impassable.",
+    "rituals": "The temple opens only for around six months a year, with elaborate opening and closing ceremonies.",
+    "ritualTags": [
+      "Opening ceremony",
+      "Closing ceremony"
+    ],
+    "festivals": [
+      {
+        "name": "Mata Murti Ka Mela",
+        "when": "September",
+        "desc": "A local fair held near the temple in the brief open season."
+      }
+    ],
+    "timings": [
+      [
+        "Temple opens (season)",
+        "Late April / early May"
+      ],
+      [
+        "Daily darshan during season",
+        "4:30 AM - 9:00 PM"
+      ],
+      [
+        "Temple closes (season)",
+        "Early-mid November"
+      ]
+    ],
+    "guidelines": [
+      "Check official opening dates each year before planning travel.",
+      "Warm clothing essential due to high-altitude conditions."
+    ]
+  },
+  {
+    "id": "kedarnath-temple",
+    "name": "Kedarnath Temple",
+    "city": "Kedarnath",
+    "state": "Uttarakhand",
+    "deity": "Lord Kedarnath (Shiva)",
+    "tag": "Char Dham",
+    "desc": "A high-altitude Jyotirlinga shrine reached by a steep Himalayan trek, open seasonally.",
+    "history": "Located at over 3,500 metres, the temple's stone structure has withstood centuries of harsh Himalayan winters and a major 2013 flood, remaining one of the most physically demanding pilgrimages in the Char Dham circuit.",
+    "rituals": "The temple opens only for around six months, with the deity ceremonially moved to a winter seat at other times.",
+    "ritualTags": [
+      "Palanquin procession",
+      "Opening and closing rites"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri (regional observance)",
+        "when": "February-March",
+        "desc": "Observed at the winter seat while the main shrine remains closed."
+      }
+    ],
+    "timings": [
+      [
+        "Temple opens (season)",
+        "Late April / early May"
+      ],
+      [
+        "Daily darshan during season",
+        "4:00 AM - 9:00 PM"
+      ],
+      [
+        "Temple closes (season)",
+        "Early-mid November"
+      ]
+    ],
+    "guidelines": [
+      "The trek covers roughly 16-18 km from the base; pony, helicopter, and palanquin options exist.",
+      "Warm, weatherproof clothing essential."
+    ]
+  },
+  {
+    "id": "golden-temple-harmandir-sahib",
+    "name": "Golden Temple (Harmandir Sahib)",
+    "city": "Amritsar",
+    "state": "Punjab",
+    "deity": "Guru Granth Sahib",
+    "tag": "Sikh shrine",
+    "desc": "The holiest Gurdwara of Sikhism, its gold-plated sanctum reflected in the surrounding sacred pool.",
+    "history": "Founded in the 16th century and completed under Guru Arjan, the shrine was later gilded under Maharaja Ranjit Singh. It is open to people of all faiths and runs one of the world's largest community kitchens.",
+    "rituals": "The Guru Granth Sahib is ceremonially opened at dawn and put to rest at night.",
+    "ritualTags": [
+      "Prakash ceremony",
+      "Continuous kirtan",
+      "Langar"
+    ],
+    "festivals": [
+      {
+        "name": "Baisakhi",
+        "when": "April",
+        "desc": "Marks the founding of the Khalsa, with processions and special prayers."
+      },
+      {
+        "name": "Guru Nanak Gurpurab",
+        "when": "November",
+        "desc": "Illuminated celebrations mark the birth of the faith's founder."
+      }
+    ],
+    "timings": [
+      [
+        "Prakash ceremony",
+        "Around 4:00 AM (seasonal)"
+      ],
+      [
+        "Darshan, all day",
+        "Open 24 hours"
+      ],
+      [
+        "Sukhasan (closing)",
+        "Around 10:30 PM (seasonal)"
+      ]
+    ],
+    "guidelines": [
+      "Head must be covered at all times inside the complex.",
+      "No footwear or alcohol/tobacco on the premises.",
+      "Free langar is open to all visitors regardless of background."
+    ]
+  },
+  {
+    "id": "takht-sri-keshgarh-sahib",
+    "name": "Takht Sri Keshgarh Sahib",
+    "city": "Anandpur Sahib",
+    "state": "Punjab",
+    "deity": "Guru Granth Sahib",
+    "tag": "Sikh shrine",
+    "desc": "One of the five Takhts of Sikhism, marking the founding site of the Khalsa.",
+    "history": "Established at the site where Guru Gobind Singh founded the Khalsa order in 1699, the shrine remains one of Sikhism's most sacred seats of religious authority.",
+    "rituals": "Daily kirtan and ceremonial observances mark the shrine's role as a seat of Khalsa tradition.",
+    "ritualTags": [
+      "Khalsa commemoration rites"
+    ],
+    "festivals": [
+      {
+        "name": "Hola Mohalla",
+        "when": "March",
+        "desc": "A major Sikh martial and cultural festival held here annually."
+      }
+    ],
+    "timings": [
+      [
+        "Morning ceremony",
+        "4:30 AM (seasonal)"
+      ],
+      [
+        "Darshan, all day",
+        "Open most hours"
+      ]
+    ],
+    "guidelines": [
+      "Head covering required inside the complex.",
+      "No footwear or tobacco/alcohol permitted on premises."
+    ]
+  },
+  {
+    "id": "brahma-sarovar-sri-krishna-museum-precinct",
+    "name": "Brahma Sarovar & Sri Krishna Museum precinct",
+    "city": "Kurukshetra",
+    "state": "Haryana",
+    "deity": "Lord Krishna",
+    "tag": "Heritage shrine",
+    "desc": "A sacred tank and temple precinct linked to the setting of the Bhagavad Gita.",
+    "history": "Associated with the legendary battlefield of the Mahabharata and the site where Krishna is said to have delivered the Bhagavad Gita, the precinct hosts several temples around the historic Brahma Sarovar tank.",
+    "rituals": "Ritual bathing in the sarovar accompanies worship at the surrounding temples.",
+    "ritualTags": [
+      "Sarovar bathing"
+    ],
+    "festivals": [
+      {
+        "name": "Gita Jayanti",
+        "when": "November-December",
+        "desc": "Celebrates the day the Bhagavad Gita is believed to have been recited here."
+      }
+    ],
+    "timings": [
+      [
+        "Temple precinct opens",
+        "5:00 AM"
+      ],
+      [
+        "Temple precinct closes",
+        "9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Eclipse days bring exceptionally large crowds for ritual bathing.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "akshardham-temple",
+    "name": "Akshardham Temple",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "deity": "Lord Swaminarayan",
+    "tag": "Modern shrine",
+    "desc": "A contemporary cultural and spiritual complex featuring intricately carved stone monuments.",
+    "history": "Completed in 2005 and built without structural steel, the complex was constructed using traditional Indian sthapatya shastra techniques, with thousands of carved pillars, domes, and statues.",
+    "rituals": "Daily aarti is performed in the central shrine, alongside an evening musical fountain show.",
+    "ritualTags": [
+      "Daily aarti",
+      "Musical fountain show"
+    ],
+    "festivals": [
+      {
+        "name": "Diwali illumination",
+        "when": "October-November",
+        "desc": "The complex is lit extensively for Diwali with extended evening hours."
+      }
+    ],
+    "timings": [
+      [
+        "Complex opens",
+        "9:30 AM"
+      ],
+      [
+        "Complex closes",
+        "6:30 PM"
+      ],
+      [
+        "Musical fountain show",
+        "7:30 PM & 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Phones, cameras, and bags must be deposited at the cloak counter.",
+      "Closed on Mondays; allow at least three hours for a full visit."
+    ]
+  },
+  {
+    "id": "lotus-temple",
+    "name": "Lotus Temple",
+    "city": "New Delhi",
+    "state": "Delhi",
+    "deity": "Lord Vishnu",
+    "tag": "Modern shrine",
+    "desc": "A Bahai house of worship in the form of a lotus flower, included here as a major interfaith devotional landmark of Delhi.",
+    "history": "Completed in 1986, the temple is open to people of all faiths for silent prayer and reflection, and has become one of the most visited buildings in the world for its striking architectural form.",
+    "rituals": "Visitors are invited to sit in silent personal prayer or meditation; there are no organised rituals.",
+    "ritualTags": [
+      "Silent prayer"
+    ],
+    "festivals": [],
+    "timings": [
+      [
+        "Complex opens",
+        "9:00 AM"
+      ],
+      [
+        "Complex closes",
+        "5:30 PM (winter) / 7:00 PM (summer)"
+      ]
+    ],
+    "guidelines": [
+      "Complete silence is requested inside the central hall.",
+      "Permitted in gardens, restricted inside the prayer hall."
+    ]
+  },
+  {
+    "id": "vaishno-devi-temple",
+    "name": "Vaishno Devi Temple",
+    "city": "Katra",
+    "state": "Jammu and Kashmir",
+    "deity": "Goddess Vaishno Devi",
+    "tag": "Cave shrine",
+    "desc": "A cave shrine in the Trikuta hills reached by a 12 km trek, among the most visited shrines in India.",
+    "history": "The shrine centres on naturally formed rock formations, or pindis, representing the goddess in her three forms. Pilgrims have undertaken the steep mountain trek for centuries, with the modern path developed over recent decades.",
+    "rituals": "Devotees perform the trek on foot, by pony, or by helicopter, followed by darshan of the sacred pindis.",
+    "ritualTags": [
+      "Pindi darshan",
+      "Charan Paduka stop"
+    ],
+    "festivals": [
+      {
+        "name": "Navaratri",
+        "when": "September-October & March-April",
+        "desc": "The shrine's busiest period, with continuous queues of pilgrims day and night."
+      }
+    ],
+    "timings": [
+      [
+        "Bhawan darshan",
+        "Open 24 hours"
+      ],
+      [
+        "Morning Aarti",
+        "5:00 AM"
+      ],
+      [
+        "Evening Aarti",
+        "7:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Register for a yatra slip at Katra before starting the trek.",
+      "Battery and luggage counters available at the base.",
+      "Pony and palanquin services are optional, not mandatory."
+    ]
+  },
+  {
+    "id": "amarnath-cave-temple",
+    "name": "Amarnath Cave Temple",
+    "city": "Amarnath",
+    "state": "Jammu and Kashmir",
+    "deity": "Lord Shiva",
+    "tag": "Cave shrine",
+    "desc": "A high-altitude ice lingam cave shrine, accessible only during a short annual yatra window.",
+    "history": "Centred on a naturally forming ice stalagmite regarded as a Shiva lingam, the cave has drawn pilgrims for centuries, with the trek now organised under official yatra registration each year.",
+    "rituals": "The brief seasonal yatra window draws hundreds of thousands of pilgrims under organised security.",
+    "ritualTags": [
+      "Ice lingam darshan"
+    ],
+    "festivals": [
+      {
+        "name": "Shravani Mela (Amarnath Yatra)",
+        "when": "July-August",
+        "desc": "The annual pilgrimage period, organised with registered yatra permits."
+      }
+    ],
+    "timings": [
+      [
+        "Yatra season",
+        "Late June - August (varies yearly)"
+      ]
+    ],
+    "guidelines": [
+      "Registration and a medical fitness certificate are mandatory before the trek.",
+      "Weather and altitude risks are significant; follow official advisories closely."
+    ]
+  },
+  {
+    "id": "jwalamukhi-temple",
+    "name": "Jwalamukhi Temple",
+    "city": "Jwalamukhi",
+    "state": "Himachal Pradesh",
+    "deity": "Goddess Shakti",
+    "tag": "Shakti Peetha",
+    "desc": "A Shakti Peetha where the goddess is worshipped through natural eternal flames rather than an idol.",
+    "history": "One of the Shakti Peethas, the temple is unusual for having no idol; nine small natural gas flames emerging from rock are venerated as forms of the goddess.",
+    "rituals": "Worship centres on the nine eternal flames rather than a conventional image.",
+    "ritualTags": [
+      "Flame worship"
+    ],
+    "festivals": [
+      {
+        "name": "Navaratri",
+        "when": "September-October & March-April",
+        "desc": "Draws particularly large crowds to this hill shrine."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire expected.",
+      "Hill town has limited large-vehicle access; local transport may be needed."
+    ]
+  },
+  {
+    "id": "mahakaleshwar-temple",
+    "name": "Mahakaleshwar Temple",
+    "city": "Ujjain",
+    "state": "Madhya Pradesh",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "A Jyotirlinga shrine famous for its pre-dawn Bhasma Aarti using sacred ash.",
+    "history": "One of the twelve Jyotirlingas, the temple's south-facing lingam is considered unique among the group, and its present structure reflects substantial Maratha-era rebuilding after earlier destruction.",
+    "rituals": "The signature Bhasma Aarti, performed before dawn with sacred ash, is unique to this temple.",
+    "ritualTags": [
+      "Bhasma Aarti",
+      "Daily abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "One of the temple's largest gatherings, with extended Bhasma Aarti access."
+      }
+    ],
+    "timings": [
+      [
+        "Bhasma Aarti",
+        "4:00 AM - 6:00 AM"
+      ],
+      [
+        "General darshan",
+        "6:00 AM - 11:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Bhasma Aarti requires advance booking and specific dress (dhoti for men).",
+      "Phones not permitted during the Bhasma Aarti session."
+    ]
+  },
+  {
+    "id": "omkareshwar-temple",
+    "name": "Omkareshwar Temple",
+    "city": "Omkareshwar",
+    "state": "Madhya Pradesh",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "A Jyotirlinga shrine on an island shaped like the sacred Om symbol, in the Narmada river.",
+    "history": "Set on Mandhata island, said to be shaped like the Om symbol when viewed from above, the temple is one of the twelve Jyotirlingas and a key stop on the Narmada parikrama pilgrimage circuit.",
+    "rituals": "River-based rituals along the Narmada accompany regular Shiva worship here.",
+    "ritualTags": [
+      "Narmada aarti",
+      "Daily abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "Special worship and a larger pilgrim influx mark the occasion."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Island access is via a footbridge; footwear stalls are available at either end.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "maihar-sharda-devi-temple",
+    "name": "Maihar Sharda Devi Temple",
+    "city": "Maihar",
+    "state": "Madhya Pradesh",
+    "deity": "Goddess Shakti",
+    "tag": "Hill shrine",
+    "desc": "A hilltop goddess shrine reached by over a thousand steps or a ropeway.",
+    "history": "Perched atop Trikuta hill, the temple is associated with Alha, a legendary devotee-warrior, and remains one of central India's most visited goddess shrines.",
+    "rituals": "Pilgrims commonly climb over a thousand steps as an act of devotion before darshan.",
+    "ritualTags": [
+      "Hill climb vow"
+    ],
+    "festivals": [
+      {
+        "name": "Navaratri",
+        "when": "September-October & March-April",
+        "desc": "The temple's busiest period with extended hill access hours."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Ropeway tickets available for those not climbing on foot.",
+      "Modest attire expected for the climb and darshan."
+    ]
+  },
+  {
+    "id": "mahamaya-devi-temple",
+    "name": "Mahamaya Devi Temple",
+    "city": "Ratanpur",
+    "state": "Chhattisgarh",
+    "deity": "Goddess Shakti",
+    "tag": "Shakti Peetha",
+    "desc": "A historic Shakti Peetha temple in the former Kalachuri capital of Ratanpur.",
+    "history": "Linked to the Kalachuri dynasty that once ruled from Ratanpur, the temple remains an important regional goddess shrine in Chhattisgarh, with worship continuing largely unchanged for centuries.",
+    "rituals": "Regular Shakta worship continues alongside strong regional Navaratri observance.",
+    "ritualTags": [
+      "Daily aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Navaratri",
+        "when": "September-October",
+        "desc": "The region's largest festival period, centred heavily on this temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire expected.",
+      "Regional festival days bring significant local crowds."
+    ]
+  },
+  {
+    "id": "jagannath-temple",
+    "name": "Jagannath Temple",
+    "city": "Puri",
+    "state": "Odisha",
+    "deity": "Lord Jagannath (Krishna)",
+    "tag": "Vaishnavite",
+    "desc": "Famed for its annual Rath Yatra, where the deities are pulled through the streets on massive chariots.",
+    "history": "Constructed in the 12th century under King Anantavarman Chodaganga, the temple's distinct wooden deities are ceremonially replaced in a secretive ritual known as Nabakalebara every 8 to 19 years.",
+    "rituals": "Daily worship includes 56 varieties of food offered as Mahaprasad, prepared in one of the largest temple kitchens in the world.",
+    "ritualTags": [
+      "Mahaprasad offering",
+      "Chhera Pahara",
+      "Nabakalebara"
+    ],
+    "festivals": [
+      {
+        "name": "Rath Yatra",
+        "when": "June-July",
+        "desc": "Three immense chariots carrying the deities are pulled by thousands through Puri's streets."
+      },
+      {
+        "name": "Snana Purnima",
+        "when": "May-June",
+        "desc": "A ceremonial bath of the deities held in public view before the chariot festival."
+      }
+    ],
+    "timings": [
+      [
+        "Temple opens",
+        "5:00 AM"
+      ],
+      [
+        "Sandhya Aarti",
+        "7:00 PM"
+      ],
+      [
+        "Temple closes",
+        "Around 11:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Entry restricted to those professing the Hindu faith.",
+      "Strict dress code enforced at entry.",
+      "Not allowed inside the complex."
+    ]
+  },
+  {
+    "id": "lingaraj-temple",
+    "name": "Lingaraj Temple",
+    "city": "Bhubaneswar",
+    "state": "Odisha",
+    "deity": "Lord Shiva",
+    "tag": "Shaiva-Vaishnava",
+    "desc": "The largest temple in Bhubaneswar, considered the city's defining Shiva shrine.",
+    "history": "Built primarily under the Somavamshi dynasty, the temple's 55-metre tower anchors a complex of over a hundred smaller shrines and remains a model of mature Kalinga architectural style.",
+    "rituals": "The deity here is worshipped jointly as Harihara, combining Shiva and Vishnu forms.",
+    "ritualTags": [
+      "Harihara worship",
+      "Daily abhishekam"
+    ],
+    "festivals": [
+      {
+        "name": "Maha Shivaratri",
+        "when": "February-March",
+        "desc": "One of the temple's largest annual gatherings."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Entry to the inner sanctum is restricted to Hindus; a viewing platform is available for others.",
+      "Restricted near the sanctum."
+    ]
+  },
+  {
+    "id": "konark-sun-temple",
+    "name": "Konark Sun Temple",
+    "city": "Konark",
+    "state": "Odisha",
+    "deity": "Surya (Sun God)",
+    "tag": "UNESCO site",
+    "desc": "A 13th-century stone chariot dedicated to the Sun God, renowned for its intricate carvings.",
+    "history": "Built by King Narasimhadeva I, the temple was conceived as a colossal stone chariot with carved wheels and horses. Active worship ceased centuries ago, and it is now preserved primarily as a UNESCO World Heritage monument.",
+    "rituals": "Active ritual worship is no longer conducted at the main shrine; the site is maintained as a heritage monument.",
+    "ritualTags": [],
+    "festivals": [
+      {
+        "name": "Konark Dance Festival",
+        "when": "December",
+        "desc": "A week of classical Indian dance performed against the floodlit temple backdrop."
+      }
+    ],
+    "timings": [
+      [
+        "Site opens",
+        "6:00 AM"
+      ],
+      [
+        "Site closes",
+        "8:00 PM"
+      ],
+      [
+        "Sound & light show",
+        "6:30 PM (seasonal)"
+      ]
+    ],
+    "guidelines": [
+      "Entry ticket required for the monument complex.",
+      "Climbing on the carved structures is prohibited.",
+      "Best visited early morning or late afternoon for light."
+    ]
+  },
+  {
+    "id": "dakshineswar-kali-temple",
+    "name": "Dakshineswar Kali Temple",
+    "city": "Kolkata",
+    "state": "West Bengal",
+    "deity": "Goddess Kali",
+    "tag": "Shakta",
+    "desc": "A riverside Kali shrine on the Hooghly, closely associated with the saint Ramakrishna.",
+    "history": "Built in 1855 by Rani Rashmoni, the temple became renowned through its association with the priest and mystic Ramakrishna Paramahamsa, whose presence shaped the temple's spiritual legacy.",
+    "rituals": "Daily worship follows Tantric Shakta tradition, with the temple also hosting smaller shrines to Radha-Krishna and Shiva.",
+    "ritualTags": [
+      "Bhog offering",
+      "Daily aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Kali Puja",
+        "when": "October-November",
+        "desc": "The temple's principal annual festival, observed with great intensity."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "6:00 AM - 12:30 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 8:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Riverside ghats nearby are used for ritual bathing.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "kalighat-kali-temple",
+    "name": "Kalighat Kali Temple",
+    "city": "Kalighat",
+    "state": "West Bengal",
+    "deity": "Goddess Kali",
+    "tag": "Shakti Peetha",
+    "desc": "One of the Shakti Peethas, after which the city of Kolkata is widely believed to be named.",
+    "history": "A site of ancient goddess worship rebuilt in its present form in the early 19th century, the temple is considered one of the 51 Shakti Peethas and remains one of Kolkata's most visited shrines.",
+    "rituals": "Continuous worship and offerings characterise this densely visited urban shrine.",
+    "ritualTags": [
+      "Daily aarti"
+    ],
+    "festivals": [
+      {
+        "name": "Kali Puja",
+        "when": "October-November",
+        "desc": "A major citywide festival centred significantly on this temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 2:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 10:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Crowds are dense year-round; keep valuables secure.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "tara-maa-temple",
+    "name": "Tara Maa Temple",
+    "city": "Tarapith",
+    "state": "West Bengal",
+    "deity": "Goddess Shakti",
+    "tag": "Shakta",
+    "desc": "A Tantric Shakta pilgrimage site associated with cremation-ground worship traditions.",
+    "history": "Tarapith has long been associated with Tantric practice and is linked to the sage Bamakhepa, whose worship at the nearby cremation ground shaped the site's distinctive spiritual character.",
+    "rituals": "Worship here draws on Tantric Shakta tradition distinct from more conventional temple practice.",
+    "ritualTags": [
+      "Tantric worship"
+    ],
+    "festivals": [
+      {
+        "name": "Kali Puja",
+        "when": "October-November",
+        "desc": "Draws large numbers of devotees and practitioners to the site."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "4:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Visitors unfamiliar with local Tantric custom are advised to engage a local guide.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "vishnupad-temple",
+    "name": "Vishnupad Temple",
+    "city": "Gaya",
+    "state": "Bihar",
+    "deity": "Lord Vishnu",
+    "tag": "Vaishnavite",
+    "desc": "A Vishnu shrine built around a footprint said to belong to the deity, central to Hindu ancestral rites.",
+    "history": "Rebuilt in its present form in the 18th century under Maratha patronage, the temple is closely tied to Gaya's role as a key site for pinda daan, the ritual offering made for deceased ancestors.",
+    "rituals": "Pilgrims travel here specifically to perform ancestral rites believed to bring liberation to departed souls.",
+    "ritualTags": [
+      "Pinda daan"
+    ],
+    "festivals": [
+      {
+        "name": "Pitru Paksha",
+        "when": "September-October",
+        "desc": "A fortnight when ancestral rites are performed in especially large numbers."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:00 AM - 12:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "3:00 PM - 8:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Engaging a registered priest (panda) is customary for performing rites here.",
+      "Simple, modest attire is customary for ritual participants."
+    ]
+  },
+  {
+    "id": "mahabodhi-temple",
+    "name": "Mahabodhi Temple",
+    "city": "Gaya",
+    "state": "Bihar",
+    "deity": "Lord Vishnu",
+    "tag": "UNESCO site",
+    "desc": "A UNESCO-listed Buddhist shrine marking the site of the Buddha's enlightenment, included for its place in Bihar's broader devotional landscape.",
+    "history": "Built near the Bodhi tree under which Siddhartha Gautama is said to have attained enlightenment, the temple complex has been continuously rebuilt since ancient times and remains a major pilgrimage site for Buddhists worldwide.",
+    "rituals": "Meditation and circumambulation of the Bodhi tree are the primary devotional practices here.",
+    "ritualTags": [
+      "Bodhi tree circumambulation"
+    ],
+    "festivals": [
+      {
+        "name": "Buddha Purnima",
+        "when": "April-May",
+        "desc": "Marks the Buddha's birth, enlightenment, and passing, observed intensely here."
+      }
+    ],
+    "timings": [
+      [
+        "Site opens",
+        "5:00 AM"
+      ],
+      [
+        "Site closes",
+        "9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire requested.",
+      "Silence and meditative conduct are expected near the main shrine."
+    ]
+  },
+  {
+    "id": "baidyanath-jyotirlinga-temple",
+    "name": "Baidyanath Jyotirlinga Temple",
+    "city": "Deoghar",
+    "state": "Jharkhand",
+    "deity": "Lord Shiva",
+    "tag": "Jyotirlinga",
+    "desc": "A Jyotirlinga shrine that draws one of India's largest annual foot pilgrimages, the Shravani Mela.",
+    "history": "One of the twelve Jyotirlingas, the temple is the focal point of a massive annual pilgrimage in which devotees carry holy Ganges water on foot from Sultanganj, over 100 km away.",
+    "rituals": "The Shravani Mela foot pilgrimage and ritual abhishekam with carried Ganges water define worship here.",
+    "ritualTags": [
+      "Jal abhishek",
+      "Shravani Mela pilgrimage"
+    ],
+    "festivals": [
+      {
+        "name": "Shravani Mela",
+        "when": "July-August",
+        "desc": "One of India's largest annual foot pilgrimages, culminating at this temple."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "4:00 AM - 3:30 PM"
+      ],
+      [
+        "Evening darshan",
+        "6:00 PM - 9:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Expect extremely heavy crowds during the Shravan month.",
+      "Simple traditional attire is customary among pilgrims."
+    ]
+  },
+  {
+    "id": "kamakhya-temple",
+    "name": "Kamakhya Temple",
+    "city": "Guwahati",
+    "state": "Assam",
+    "deity": "Goddess Kamakhya",
+    "tag": "Shakti Peetha",
+    "desc": "A major Shakti Peetha on Nilachal hill, central to Tantric goddess worship in the northeast.",
+    "history": "Rebuilt in the 17th century after earlier destruction, the temple is considered one of the most important Shakti Peethas and is closely associated with Tantric traditions of goddess worship unique to the region.",
+    "rituals": "The temple's distinctive Ambubachi Mela marks the goddess's annual menstrual cycle, a unique fertility-linked observance.",
+    "ritualTags": [
+      "Tantric worship",
+      "Ambubachi rites"
+    ],
+    "festivals": [
+      {
+        "name": "Ambubachi Mela",
+        "when": "June",
+        "desc": "A unique multi-day festival marking the goddess's menstrual cycle, drawing devotees and Tantric practitioners."
+      }
+    ],
+    "timings": [
+      [
+        "Morning darshan",
+        "5:30 AM - 1:00 PM"
+      ],
+      [
+        "Evening darshan",
+        "2:30 PM - 5:30 PM"
+      ]
+    ],
+    "guidelines": [
+      "Temple closes for three days during Ambubachi before a major reopening ceremony.",
+      "Modest attire expected."
+    ]
+  },
+  {
+    "id": "enchey-monastery",
+    "name": "Enchey Monastery",
+    "city": "Gangtok",
+    "state": "Sikkim",
+    "deity": "Lord Shiva",
+    "tag": "Hill shrine",
+    "desc": "A Nyingma Buddhist monastery in Gangtok, included here as a key devotional landmark of the northeast hill states.",
+    "history": "Founded in the 19th century and rebuilt after a fire, the monastery belongs to the Nyingma order of Tibetan Buddhism and is closely tied to local Sikkimese cultural and spiritual life.",
+    "rituals": "Daily monastic chanting and an annual masked Cham dance festival mark the monastery's calendar.",
+    "ritualTags": [
+      "Daily chanting",
+      "Cham dance"
+    ],
+    "festivals": [
+      {
+        "name": "Detor Cham",
+        "when": "December-January",
+        "desc": "An annual masked dance festival held at the monastery."
+      }
+    ],
+    "timings": [
+      [
+        "Monastery opens",
+        "6:00 AM"
+      ],
+      [
+        "Monastery closes",
+        "6:00 PM"
+      ]
+    ],
+    "guidelines": [
+      "Modest attire expected.",
+      "Permitted in courtyards; restricted inside prayer halls."
+    ]
+  }
+];
+
+const stateSelect = document.getElementById('stateSelect');
+const citySelect = document.getElementById('citySelect');
+const searchInput = document.getElementById('searchInput');
+const grid = document.getElementById('templeGrid');
+const emptyState = document.getElementById('emptyState');
+const resultCount = document.getElementById('resultCount');
+const statCount = document.getElementById('statCount');
+const chipBar = document.getElementById('chipBar');
+
+let activeTag = '';
+
+function uniqueSorted(arr){ return [...new Set(arr)].sort(); }
+
+function populateFilters(){
+  uniqueSorted(TEMPLES.map(t=>t.state)).forEach(s=>{
+    const opt=document.createElement('option'); opt.value=s; opt.textContent=s;
+    stateSelect.appendChild(opt);
+  });
+  refreshCityOptions();
+}
+
+function refreshCityOptions(){
+  const stateVal = stateSelect.value;
+  const pool = stateVal ? TEMPLES.filter(t=>t.state===stateVal) : TEMPLES;
+  citySelect.innerHTML = '<option value="">All cities</option>';
+  uniqueSorted(pool.map(t=>t.city)).forEach(c=>{
+    const opt=document.createElement('option'); opt.value=c; opt.textContent=c;
+    citySelect.appendChild(opt);
+  });
+}
+
+function renderChips(){
+  const tags = uniqueSorted(TEMPLES.map(t=>t.tag));
+  chipBar.innerHTML = '';
+  const allChip = makeChip('All traditions','');
+  chipBar.appendChild(allChip);
+  tags.forEach(tag=>chipBar.appendChild(makeChip(tag, tag)));
+}
+
+function makeChip(label, value){
+  const btn = document.createElement('button');
+  btn.className='chip'; btn.type='button'; btn.textContent=label;
+  btn.setAttribute('aria-pressed', value===activeTag ? 'true':'false');
+  btn.addEventListener('click', ()=>{ activeTag = value; renderChips(); renderGrid(); });
+  return btn;
+}
+
+function matches(t){
+  const q = searchInput.value.trim().toLowerCase();
+  const stateVal = stateSelect.value;
+  const cityVal = citySelect.value;
+  if(stateVal && t.state!==stateVal) return false;
+  if(cityVal && t.city!==cityVal) return false;
+  if(activeTag && t.tag!==activeTag) return false;
+  if(q && !(t.name.toLowerCase().includes(q) || t.city.toLowerCase().includes(q) || t.state.toLowerCase().includes(q) || t.deity.toLowerCase().includes(q))) return false;
+  return true;
+}
+
+function renderGrid(){
+  const results = TEMPLES.filter(matches);
+  grid.innerHTML='';
+  resultCount.textContent = results.length + (results.length===1 ? ' temple' : ' temples');
+  emptyState.style.display = results.length ? 'none' : 'block';
+  results.forEach(t=>{
+    const card = document.createElement('article');
+    card.className='card';
+    card.innerHTML = `
+      <div class="card-top">
+        <span class="card-tag">${t.tag}</span>
+        <div class="card-arch"><i class="ti ti-flame" aria-hidden="true"></i></div>
+      </div>
+      <div class="card-body">
+        <h3>${t.name}</h3>
+        <div class="card-loc"><i class="ti ti-map-pin" aria-hidden="true"></i> ${t.city}, ${t.state}</div>
+        <p class="card-desc">${t.desc}</p>
+        <div class="card-meta">
+          <span><i class="ti ti-clock" aria-hidden="true"></i> ${t.timings[0][1]}</span>
+          <span><i class="ti ti-flame" aria-hidden="true"></i> ${t.deity.split('(')[0].trim()}</span>
+        </div>
+        <button class="card-cta" data-id="${t.id}">View darshan details</button>
+      </div>`;
+    grid.appendChild(card);
+  });
+}
+
+document.getElementById('finderForm').addEventListener('submit', e=>{ e.preventDefault(); renderGrid(); });
+searchInput.addEventListener('input', renderGrid);
+stateSelect.addEventListener('change', ()=>{ refreshCityOptions(); renderGrid(); });
+citySelect.addEventListener('change', renderGrid);
+
+grid.addEventListener('click', e=>{
+  const btn = e.target.closest('.card-cta');
+  if(!btn) return;
+  openDetail(btn.dataset.id);
+});
+
+const listingView = document.getElementById('listingView');
+const detailView = document.getElementById('detailView');
+
+function openDetail(id){
+  const t = TEMPLES.find(x=>x.id===id);
+  if(!t) return;
+  document.getElementById('dName').textContent = t.name;
+  document.getElementById('dLocation').textContent = `${t.city}, ${t.state}`;
+  document.getElementById('dQuickTime').textContent = t.timings[0][1];
+  document.getElementById('dDeity').textContent = t.deity;
+  document.getElementById('dHistory').textContent = t.history;
+  document.getElementById('dRituals').textContent = t.rituals;
+  document.getElementById('dRitualTags').innerHTML = t.ritualTags.map(r=>`<span class="tag">${r}</span>`).join('');
+  document.getElementById('dFestivals').innerHTML = t.festivals.map(f=>`
+    <div class="festival-item">
+      <div class="fname">${f.name} <span class="fwhen">· ${f.when}</span></div>
+      <p>${f.desc}</p>
+    </div>`).join('');
+  document.getElementById('dTimings').innerHTML = t.timings.map(row=>`<tr><td>${row[0]}</td><td>${row[1]}</td></tr>`).join('');
+  document.getElementById('dGuidelines').innerHTML = t.guidelines.map(g=>`<li><i class="ti ti-circle-check" aria-hidden="true"></i>${g}</li>`).join('');
+
+  listingView.style.display='none';
+  detailView.classList.add('active');
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+document.getElementById('backBtn').addEventListener('click', ()=>{
+  detailView.classList.remove('active');
+  listingView.style.display='block';
+  window.scrollTo({top:0, behavior:'smooth'});
+});
+
+const navToggle = document.getElementById('navToggle');
+const siteNav = document.getElementById('siteNav');
+navToggle.addEventListener('click', ()=>{
+  const open = siteNav.classList.toggle('open');
+  navToggle.setAttribute('aria-expanded', open ? 'true':'false');
+});
+
+populateFilters();
+renderChips();
+renderGrid();
+statCount.textContent = TEMPLES.length;
+</script>
+</body>
+</html>
